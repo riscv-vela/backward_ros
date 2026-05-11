@@ -123,7 +123,8 @@ foreach(def ${BACKWARD_DEFINITIONS})
 	message(STATUS "${def}")
 endforeach()
 
-set(BACKWARD_INCLUDE_DIR "${CMAKE_CURRENT_LIST_DIR}")
+get_filename_component(_BACKWARD_PREFIX "${CMAKE_CURRENT_LIST_DIR}/../../../" ABSOLUTE)
+set(BACKWARD_INCLUDE_DIR "${_BACKWARD_PREFIX}/include/backward_ros")
 
 include(FindPackageHandleStandardArgs)
 find_package_handle_standard_args(Backward
